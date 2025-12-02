@@ -1,0 +1,31 @@
+light:
+  - platform: template
+    lights:
+      virtual_light:
+        friendly_name: "virtual light"
+        value_template: "{{ is_state('input_boolean.virtual_light_power', 'on') }}"
+        level_template: "{{ states('input_number.virtual_light_brightness') | int }}"
+        turn_on:
+          - service: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.virtual_light_power
+          - service: input_number.set_value  
+            target:
+              entity_id: input_number.virtual_light_brightness
+            data:
+              value: 255  
+        turn_off:
+          - service: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.virtual_light_power
+          - service: input_number.set_value  
+            target:
+              entity_id: input_number.virtual_light_brightness
+            data:
+              value: 0
+        set_level:
+          - service: input_number.set_value
+            target:
+              entity_id: input_number.virtual_light_brightness
+            data:
+              value: "{{ brightness }}"
